@@ -1,0 +1,4 @@
+- types: { id1: 201, cset3: { person: 0.99 }, src: "truth" }
+# Track 202 intentionally omitted to test missing object type handling
+- types: { id1: 203, cset3: { vehicle: 0.95 }, src: "truth" }
+- types: { id1: 204, cset3: { bicycle: 0.88 }, src: "truth" }

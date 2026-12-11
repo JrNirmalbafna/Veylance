@@ -1,0 +1,76 @@
+# Veylance Vision v0.1 — Track A Primary Candidate: Sama-COCO Dataset Configuration
+
+track: track_a_general_detection
+dataset_role: primary_general_detection_candidate
+supplementary_dataset: ml/configs/openimages.yaml
+
+dataset:
+  name: Sama-COCO
+  official_page: https://www.sama.com/sama-coco-dataset
+  archives:
+    train_url: https://sama-documentation-assets.s3.amazonaws.com/sama-coco/sama-coco-train.zip
+    train_zip_sha256: "725a19f7651d15668fa8f23286ecc5cb4ee95fa93fc61c8ec34d93e09c4ec383"
+    val_url: https://sama-documentation-assets.s3.amazonaws.com/sama-coco/sama-coco-val.zip
+    val_zip_sha256: "c55454f6657ce63891783136cc5dfe5f1e9c5e1748c0d8ca08b456a804eab15f"
+  underlying_images_source: https://cocodataset.org/#download
+  reported_totals:
+    images: 123287
+    categories: 80
+    instances: 1115464
+
+licensing:
+  annotations_license: CC BY 4.0 (Sama)
+  images_license_policy: >
+    Underlying COCO 2017 images carry 8 distinct Flickr Creative Commons / public domain licenses.
+    Per-image `license`, `coco_url`, `flickr_url`, and parsed `flickr_photo_id` MUST be preserved.
+    Never redistribute image binaries without verifiable attribution/rights.
+  commercial_unrestricted_license_ids: [4, 7, 8]        # CC BY 2.0, No known copyright restrictions, US Gov Work
+  commercial_allow_sharealike_license_ids: [4, 5, 7, 8] # Adds CC BY-SA 2.0
+  non_commercial_excluded_ids: [1, 2, 3, 6]             # CC BY-NC-*, CC BY-ND 2.0
+
+category_mapping:
+  preserve_source_category_ids: true
+  classes:
+    - source_coco_id: 1
+      source_coco_name: person
+      veylance_id: 1
+      veylance_name: Person
+      supercategory: person
+    - source_coco_id: 3
+      source_coco_name: car
+      veylance_id: 2
+      veylance_name: Car
+      supercategory: vehicle
+    - source_coco_id: 6
+      source_coco_name: bus
+      veylance_id: 3
+      veylance_name: Bus
+      supercategory: vehicle
+    - source_coco_id: 4
+      source_coco_name: motorcycle
+      veylance_id: 4
+      veylance_name: Motorcycle
+      supercategory: vehicle
+    - source_coco_id: 27
+      source_coco_name: backpack
+      veylance_id: 5
+      veylance_name: Backpack
+      supercategory: accessory
+    - source_coco_id: 31
+      source_coco_name: handbag
+      veylance_id: 6
+      veylance_name: Handbag
+      supercategory: accessory
+
+quality_and_crowd_handling:
+  crowd_policy: flag_ignore_region  # Keep iscrowd=1 verbatim & mark ignore_in_loss=True; never convert to normal bbox
+  min_annotation_note: Sama guidelines omitted <= 10x10 px blobs; track sub_10px_side flags cleanly.
+  require_all_classes_per_image: false
+
+pilot_budget:
+  storage_target: kaggle_working_or_input_only
+  train_max_images: 3000            # Sampled strictly from official COCO train2017
+  val_max_images: 500               # Sampled strictly from official COCO val2017
+  reserved_test_max_images: 500     # Disjoint half carved from official val2017 (since COCO test2017 labels are withheld)
+  split_leakage_guard: true
+  ready_to_train: false

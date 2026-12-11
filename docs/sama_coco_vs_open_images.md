@@ -1,0 +1,44 @@
+# Veylance Vision v0.1 — Sama-COCO vs. Open Images V7 Comparison & Track A Recommendation
+
+> **Audit Basis**: All statistics below were measured directly from official Open Images V7 CSV metadata (`oidv7-val-*`, streamed `test-*`) and official Sama-COCO archives (`sama-coco-train.zip` + `sama-coco-val.zip`, `123,287` images, `1,115,464` instances across `80` classes, `train_val_image_overlap = 0`).
+
+---
+
+## 1. Side-by-Side Technical Comparison
+
+| Criterion | Sama-COCO (Re-annotated COCO 2017) | Open Images V7 (Boxable 600) |
+|---|---|---|
+| **Annotation Process** | Sama revisited all `123,287` COCO 2017 images with human-in-the-loop polygon segmentation + tighter boxes + crowd decomposition (`896,782 -> 1,115,464` instances, `+24.4%`). | Automated proposal mining + human extreme-clicking (`xclick`) + sparse image-level human verification across `601` boxable classes. |
+| **Six Target Classes Coverage** | All `6` exact native categories exist directly (`person:1`, `car:3`, `motorcycle:4`, `bus:6`, `backpack:27`, `handbag:31`), mapped cleanly to Veylance `1..6` in [sama_coco.py](file:///c:/Users/NIRMAL%20BAFNA/Veylance/ml/data/ingestion/sama_coco.py). | Requires parent-child hierarchy merging (`Man/Woman/Boy/Girl -> Person`; `Van/Limousine -> Car`) with `IoU >= 0.85` deduplication; **`Backpack` (`24` val / `74` test imgs) and `Handbag` (`61` val / `198` test imgs) are too sparse** and had to be deferred. |
+| **Total Images & Split Consistency** | `118,287` train + `5,000` val (`123,287` total labeled images, `0` train/val overlap). Test labels withheld on `test2017`, so a disjoint `reserved_test` split (`<=500` imgs) is carved cleanly from `val2017`. | `~1.74M` train + `41,620` val + `125,436` test images (all three splits publicly labeled). |
+| **Target Class Object Counts (Official Splits)** | **Train (`71,436` target imgs, `444,464` target anns)**: `Person` `358,536` (`65,883` imgs), `Car` `46,114` (`12,737`), `Handbag` `14,022` (`7,958`), `Backpack` `9,859` (`6,107`), `Motorcycle` `9,195` (`3,634`), `Bus` `6,738` (`4,002`). **Val (`3,028` target imgs, `19,461` anns)**: `Person` `15,435`, `Car` `2,222`, `Handbag` `622`, `Motorcycle` `452`, `Backpack` `425`, `Bus` `305`. | **Val (`15,571` core-eligible imgs)**: `Person` `34,730` boxes (`11,226` imgs), `Car` `10,156` (`5,234`), `Motorcycle` `232` (`151`), `Bus` `103` (`82`), `Handbag` `92` (`61` overall), `Backpack` `32` (`24` overall). **Only `3` val images have all 4 core classes verified (`0` for all 6)**. |
+| **Crowd Handling** | Explicit `iscrowd = 1` + RLE masks (`15,787` Person / `1,630` Car crowds in train; `494` / `69` in val). Can be masked via `crowd_policy="flag_ignore_region"` without penalizing valid individual detections. | `IsGroupOf = 1` flags (`3,805` in val target slice) over coarse group boxes; requires custom inside-containment evaluation logic and creates ambiguity if mixed with standard DETR/D-FINE losses. |
+| **Small Objects (`<10px` & `<32px`)** | Sama guidelines omitted illegible blobs `<= 10×10 px` while densifying valid `10×10`–`32×32 px` instances: in `val`, only `13` Person & `12` Car boxes have both sides `<10 px`, while `5,390` Person & `1,159` Car instances have COCO small area (`<1024 px²`). Sliver `<10px` single-side boxes (`13,236` Person in train) are flagged via `sub_10px_side`. | Mixed quality on extreme background crowds; no uniform `10×10 px` floor enforcement across xclick boxes. |
+| **Missing Labels / Exhaustiveness** | **Exhaustively annotated across all 80 COCO classes per image**: if `Backpack` or `Car` has no box in an image, it is genuinely absent (`background`), supporting standard end-to-end DETR/D-FINE loss with **zero custom negative loss masking**. | **Non-exhaustive per image** due to sparse human-imagelabel verification: unlabelled classes (`unknown_unlabelled`) make naive negative supervision mathematically invalid without per-image class-aware loss masking. |
+| **Licensing & Attribution** | **Dual-layer caveat**: Sama annotations are **`CC BY 4.0`**, but underlying COCO 2017 images mix 7 Flickr licenses — **only `26.1%` (`30,836 / 118,287` train; `1,279 / 5,000` val)** allow commercial reuse (`CC BY 2.0`, `CC BY-SA 2.0`, `No known restrictions`), and Flickr **author handles are not stored** in JSON (`flickr_photo_id` must be retained & resolved before any image redistribution). | **Stronger commercial homogeneity**: Annotations are `CC BY 4.0`, and **`100%` of inspected val (`41,620`) and test (`125,436`) images** carry **`CC BY 2.0`** with embedded `Author` + `AuthorProfileURL` + `OriginalURL`. |
+| **Storage Footprint** | Annotation zips: `~160 MB` total (`154 MB` train + `5.7 MB` val). Underlying `val2017` images (`5k` total) `~1 GB`; `3,000`-image pilot JPEG download `~0.6–0.9 GB` on Kaggle. | Annotation/label CSVs alone exceed `~5.6 GB` for full train (`oidv7-train-human-imagelabels` `2.74 GB` + `bbox` `2.26 GB` + `images` `638 MB`). `3,000`-image pilot JPEG download `~0.9–2.1 GB` on Kaggle. |
+| **Suitability for `D-FINE-N` Fine-Tuning** | **Optimal**: `D-FINE-N` (`ustc-community/dfine-nano-coco`) was pretrained on COCO (`person:1`, `car:3`, `motorcycle:4`, `bus:6`, `backpack:27`, `handbag:31`), uses standard exhaustive COCO losses directly without sparse-label loss masking, supports dense small-object recall (`10–32 px`), and provides `>=500` images per class in a 3k pilot. | Requires custom class-masked bipartite Hungarian matching loss inside `D-FINE`, loses `Backpack`/`Handbag` due to sample scarcity, and suffers `4,082` child-vs-parent label noise fixes. |
+
+---
+
+## 2. Pilot Subset Selection Summary (All `<=3,000` Train / `<=500` Val / Disjoint Reserved Eval)
+
+Two clean pilot regimes are supported by [sama_coco.py](file:///c:/Users/NIRMAL%20BAFNA/Veylance/ml/data/ingestion/sama_coco.py) with **zero train/val overlap** (`0` shared image IDs):
+1. **Research / Portfolio Pool (all 8 CC licenses, for Kaggle model training & evaluation without commercial image redistribution)**:
+   - **Train (`3,000` imgs, `25,513` anns)** from `train2017`: `Person` `2,501` imgs (`16,704`), `Car` `1,160` (`4,270`), `Handbag` `833` (`1,475`), `Backpack` `609` (`961`), `Bus` `544` (`868`), `Motorcycle` `500` (`1,235`).
+   - **Val (`500` imgs, `4,767` anns)** from `val2017`: `Person` `418` (`3,113`), `Car` `196` (`806`), `Handbag` `144` (`276`), `Backpack` `107` (`177`), `Bus` `97` (`174`), `Motorcycle` `86` (`221`).
+   - **Disjoint Reserved Test (`500` imgs, `4,534` anns)** from remaining `val2017`: `Person` `413` (`3,123`), `Car` `188` (`647`), `Handbag` `135` (`233`), `Backpack` `106` (`172`), `Bus` `91` (`128`), `Motorcycle` `79` (`231`).
+2. **Commercial-Allowable Pool (`license_id in {4, 5, 7, 8}` = `CC BY 2.0`, `CC BY-SA 2.0`, `No known copyright restrictions`, `US Gov`)**:
+   - **Train (`3,000` imgs from `18,488` eligible, `28,096` anns)**: `Person` `2,476` (`18,823`), `Car` `1,139` (`4,427`), `Handbag` `785` (`1,375`), `Backpack` `630` (`1,003`), `Bus` `545` (`1,075`), `Motorcycle` `500` (`1,393`).
+   - **Disjoint 50/50 Val (`384` imgs, `2,558` anns) + Reserved Test (`385` imgs, `2,220` anns)** using `max_class_share_frac=0.5`: every target class (`Person`, `Car`, `Bus`, `Motorcycle`, `Backpack`, `Handbag`) remains represented in both commercial evaluation splits (`25`/`12` Motorcycle, `37`/`14` Bus, `56`/`30` Backpack, `65`/`27` Handbag).
+
+---
+
+## 3. Architectural Recommendation (Task 7)
+
+1. **Adopt `Sama-COCO` as the PRIMARY Track A (General Object Detection) dataset**, replacing Open Images V7 as default for `D-FINE-N` fine-tuning on all **six** requested Veylance classes (`Person`, `Car`, `Bus`, `Motorcycle`, `Backpack`, `Handbag`):
+   - **Why**: Exhaustive per-image labeling eliminates false-negative uncertainty and sparse loss-masking complexity; re-annotated tighter boxes & decomposed crowds improve localization precision; and `Backpack`/`Handbag` move immediately from deferred (`24`/`61` val images) to full first-class supervised targets (`609+`/`833+` train images in a 3k subset alone).
+2. **Preserve `Open Images V7` ([openimages.py](file:///c:/Users/NIRMAL%20BAFNA/Veylance/ml/data/ingestion/openimages.py), [openimages.yaml](file:///c:/Users/NIRMAL%20BAFNA/Veylance/ml/configs/openimages.yaml)) as an optional supplementary Track A dataset**:
+   - **Why**: Open Images provides uniform `CC BY 2.0` licensing with embedded `Author` metadata across `100%` of val/test images (useful for clean commercial-safe cross-dataset robustness testing if COCO ShareAlike/NoDerivs restrictions are avoided) and dedicated public `test` labels (`125k` images).
+3. **Retain `MEVA` ([meva_activity.yaml](file:///c:/Users/NIRMAL%20BAFNA/Veylance/ml/configs/meva_activity.yaml)) exclusively for Track B (Activity-Centric Intelligence) & CCTV domain adaptation**:
+   - Keeps CCTV domain shift and temporal event understanding completely decoupled from generic image object detection.

@@ -1,0 +1,52 @@
+# Veylance Vision v0.1 — Track A: Open Images V7 General Object Detection Configuration
+
+track: track_a_general_detection
+mlflow_experiment_name: veylance-general-detection-v0.1
+
+dataset:
+  name: Open Images V7
+  annotation_license: CC BY 4.0
+  image_license_policy: Require verifiable CC BY 2.0 / CC BY 4.0 / Public Domain + creator attribution
+  class_mapping_config: ml/configs/openimages_class_mapping.yaml
+  manifest_path: ml/configs/openimages_manifest.yaml
+  subset_report_path: ml/configs/openimages_subset_report.json
+  target_classes_core:
+    - Person
+    - Car
+    - Bus
+    - Motorcycle
+  target_classes_exploratory:
+    - Backpack
+    - Handbag
+  completeness_policy:
+    require_verified_positive_boxed_for_positives: true
+    treat_unknown_as_background: false
+    loss_masking_required_if_partial_verified: true
+  box_flags_preserved:
+    - IsGroupOf
+    - IsOccluded
+    - IsTruncated
+    - IsDepiction
+    - IsInside
+  resource_caps:
+    train_max_images: 3000
+    validation_max_images: 500
+    test_max_images: 500
+    storage_target: kaggle_working_or_input_only
+
+model:
+  architecture: D-FINE-N
+  pretrained_checkpoint: ustc-community/dfine-nano-coco
+  weights_license: Apache-2.0
+  input_size: [640, 640]
+  confidence_threshold: 0.35
+  coco_to_openimages_map:
+    person: Person
+    car: Car
+    bus: Bus
+    motorcycle: Motorcycle
+
+evaluation:
+  handle_is_group_of: true
+  exclude_exploratory_from_primary_map: true
+  ready_to_train: false

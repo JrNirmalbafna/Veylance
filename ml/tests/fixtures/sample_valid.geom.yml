@@ -1,0 +1,6 @@
+- meta: { msg: "MEVA synthetic valid KPF geometry stream", min_ts0: 100, max_ts0: 120 }
+- geom: { id0: 1, id1: 101, ts0: 100, ts1: 3.33, g0: "120 200 220 520", src: "truth" }
+- geom: { id0: 2, id1: 102, ts0: 100, ts1: 3.33, g0: [640, 410, 980, 630], src: "truth" }
+- geom: { id0: 3, id1: 101, ts0: 120, ts1: 4.00, g0: "150 210 250 530", src: "truth" }
+- geom: { id0: 4, id1: 102, ts0: 120, ts1: 4.00, g0: [660, 415, 1000, 635], src: "truth" }
+- geom: { id0: 5, id1: 103, ts0: 120, ts1: 4.00, g0: "215 310 245 360", src: "truth" }

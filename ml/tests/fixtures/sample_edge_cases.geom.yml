@@ -1,0 +1,7 @@
+- meta: { msg: "MEVA edge cases: missing type, invalid bbox, out-of-frame, malformed" }
+- geom: { id0: 10, id1: 201, ts0: 10, g0: "100 100 180 300", src: "truth" }
+- geom: { id0: 11, id1: 202, ts0: 10, g0: "50 50 120 140", src: "truth" }
+- geom: { id0: 12, id1: 203, ts0: 10, g0: "300 200 250 350", src: "truth" }
+- geom: { id0: 13, id1: 201, ts0: 15, g0: "1850 900 1980 1120", src: "truth" }
+- geom: { id0: 14, id1: 201, ts0: 20, g0: "bad_coords" }
+- geom: { id0: 15, id1: 204, ts0: 25, g0: "400 300 460 410", src: "truth" }

@@ -1,0 +1,4 @@
+- meta: { msg: "MEVA synthetic valid KPF types stream" }
+- types: { id1: 101, cset3: { person: 1.0 }, src: "truth" }
+- type: { id1: 102, cset3: { Vehicle: 0.96 }, src: "truth" }
+- types: { id1: 103, cset3: { bag: 0.91 }, src: "truth" }

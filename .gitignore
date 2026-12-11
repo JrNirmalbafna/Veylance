@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+**/node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+**/.venv/
+venv/
+**/venv/
+
+# Build & tool caches
+frontend/dist/
+.vite/
+*.tsbuildinfo
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Databases & tracking artifacts
+*.db
+*.sqlite
+*.sqlite3
+mlruns/
+ml/artifacts/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Large ML weights & local video artifacts
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.mp4
+*.webm
+*.mov
+*.wav

@@ -1,0 +1,54 @@
+schema_version: 0.1.0
+dataset: Open Images V7
+boxable_metadata_url: https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions-boxable.csv
+hierarchy_url: https://storage.googleapis.com/openimages/2018_04/bbox_labels_600_hierarchy.json
+parent_child_iou_dedup_threshold: 0.85
+classes:
+- target_name: Person
+  coco_id: 1
+  status: core
+  direct_mid: /m/01g317
+  child_mids:
+  - /m/04yx4
+  - /m/03bt1vf
+  - /m/01bl7v
+  - /m/05r655
+  rationale: Direct taxonomy children (Man, Woman, Boy, Girl) under Person (/m/01g317)
+    in bbox_labels_600_hierarchy.json; empiric val audit showed 4,082 images carry
+    child boxes without a duplicate Person box.
+- target_name: Car
+  coco_id: 2
+  status: core
+  direct_mid: /m/0k4j
+  child_mids:
+  - /m/0h2r6
+  - /m/01lcw4
+  rationale: Direct taxonomy children (Van, Limousine) under Car (/m/0k4j); excludes
+    Truck (/m/07r04) and Taxi (/m/0pg52, separate sibling under Land vehicle).
+- target_name: Bus
+  coco_id: 3
+  status: core
+  direct_mid: /m/01bjv
+  child_mids: []
+  rationale: Leaf class in Open Images 600 boxable hierarchy; no child categories
+    merged.
+- target_name: Motorcycle
+  coco_id: 4
+  status: core
+  direct_mid: /m/04_sv
+  child_mids: []
+  rationale: Leaf class; Bicycle (/m/0199g) explicitly excluded.
+- target_name: Backpack
+  coco_id: 5
+  status: exploratory
+  direct_mid: /m/01940j
+  child_mids: []
+  rationale: Only 24 val bbox images (32 boxes) and 74 test bbox images (94 boxes);
+    marked exploratory and deferred from v0.1 core supervised training.
+- target_name: Handbag
+  coco_id: 6
+  status: exploratory
+  direct_mid: /m/080hkjn
+  child_mids: []
+  rationale: Only 61 val bbox images (92 boxes) and 198 test bbox images (217 boxes);
+    marked exploratory and deferred from v0.1 core supervised training.

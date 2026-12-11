@@ -1,0 +1,323 @@
+manifest_version: 0.1.0
+dataset: Open Images V7
+annotation_license: CC BY 4.0
+storage_policy: Kaggle working/input storage only; do not redistribute raw JPEG binaries
+  without per-image attribution.
+official_urls:
+  class_descriptions_boxable: https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions-boxable.csv
+  hierarchy_json: https://storage.googleapis.com/openimages/2018_04/bbox_labels_600_hierarchy.json
+  train_human_imagelabels: https://storage.googleapis.com/openimages/v7/oidv7-train-annotations-human-imagelabels.csv
+  train_bbox: https://storage.googleapis.com/openimages/v6/oidv6-train-annotations-bbox.csv
+  train_images: https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv
+  val_human_imagelabels: https://storage.googleapis.com/openimages/v7/oidv7-val-annotations-human-imagelabels.csv
+  val_bbox: https://storage.googleapis.com/openimages/v5/validation-annotations-bbox.csv
+  val_images: https://storage.googleapis.com/openimages/2018_04/validation/validation-images-with-rotation.csv
+  test_human_imagelabels: https://storage.googleapis.com/openimages/v7/oidv7-test-annotations-human-imagelabels.csv
+  test_bbox: https://storage.googleapis.com/openimages/v5/test-annotations-bbox.csv
+  test_images: https://storage.googleapis.com/openimages/2018_04/test/test-images-with-rotation.csv
+splits:
+  train:
+    status: deferred_to_kaggle_streaming_builder
+    max_images: 3000
+    reason: Avoid downloading 5.6 GB of train CSVs to local PC; run ml/data/ingestion/openimages.py
+      on Kaggle.
+  validation:
+    selected_count: 500
+    max_images: 500
+    class_image_counts:
+      Car: 264
+      Motorcycle: 127
+      Bus: 82
+      Person: 368
+    class_box_counts:
+      Car: 570
+      Motorcycle: 202
+      Bus: 103
+      Person: 1296
+    sample_records_with_attribution:
+    - image_id: 71df582bfb39b541
+      original_url: https://farm2.staticflickr.com/8264/8705327363_7f376cdd10_o.jpg
+      thumbnail_300k_url: https://c7.staticflickr.com/9/8264/8705327363_5d1b4e6e67_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Nina
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      - Motorcycle
+      unknown_core_classes: []
+      box_count: 8
+    - image_id: 7e19197da3818c53
+      original_url: https://farm4.staticflickr.com/1078/1313155495_7f2c54d8cb_o.jpg
+      thumbnail_300k_url: https://c7.staticflickr.com/2/1078/1313155495_efe850388a_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: spacedust2019
+      positive_core_classes:
+      - Person
+      - Bus
+      - Motorcycle
+      unknown_core_classes: []
+      box_count: 27
+    - image_id: 28623b1ffc32d7d3
+      original_url: https://farm4.staticflickr.com/2939/14060804425_c9c4c75b46_o.jpg
+      thumbnail_300k_url: https://c1.staticflickr.com/3/2939/14060804425_cdcc5d24fc_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: zeevveez
+      positive_core_classes:
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 1
+    - image_id: d957035fd4b234d8
+      original_url: https://c1.staticflickr.com/6/5010/5311700103_f37c59afd8_o.jpg
+      thumbnail_300k_url: https://c1.staticflickr.com/6/5010/5311700103_bd4f0c6952_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Matt Davis
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 6
+    - image_id: 8851d9faa6af2db6
+      original_url: https://farm7.staticflickr.com/6139/5940911717_6f16b438e5_o.jpg
+      thumbnail_300k_url: https://c5.staticflickr.com/7/6139/5940911717_2fe7b826f3_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Danny&#x27;s Bus Photos
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 3
+    - image_id: facddd3b77209fcf
+      original_url: https://c8.staticflickr.com/2/1051/770949602_6dc3103abc_o.jpg
+      thumbnail_300k_url: https://c5.staticflickr.com/2/1051/770949602_626ebe103d_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Terry Whalebone
+      positive_core_classes:
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 1
+    - image_id: 79445a6e49ee53b9
+      original_url: https://c2.staticflickr.com/9/8121/8607314907_a4568aec39_o.jpg
+      thumbnail_300k_url: https://c2.staticflickr.com/9/8121/8607314907_45bbf308fb_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Lenore Edman
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 16
+    - image_id: bfc0b7dbe0c8ffa1
+      original_url: https://farm2.staticflickr.com/1033/5179829653_2b4992f993_o.jpg
+      thumbnail_300k_url: https://c4.staticflickr.com/2/1033/5179829653_4298863165_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Chris Connelly
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 5
+    - image_id: 8c3a7ca22c0ac8d9
+      original_url: https://c2.staticflickr.com/8/7483/16336437195_ce1b26e09a_o.jpg
+      thumbnail_300k_url: https://c4.staticflickr.com/8/7483/16336437195_03f3a950d0_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Ed Webster
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 4
+    - image_id: 282e0c8f8ef8ba8d
+      original_url: https://c6.staticflickr.com/6/5801/22034773230_c1e8d5600f_o.jpg
+      thumbnail_300k_url: https://c3.staticflickr.com/6/5801/22034773230_dc8a5078e1_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Aubrey Morandarte
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 4
+    - image_id: f20ad0993878c427
+      original_url: https://farm8.staticflickr.com/3337/3508524420_c535152625_o.jpg
+      thumbnail_300k_url: https://c3.staticflickr.com/4/3337/3508524420_3533cb6b68_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: homer----simpson
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 6
+    - image_id: 66889c8307d49bc6
+      original_url: https://farm7.staticflickr.com/104/260450856_67c8f022cc_o.jpg
+      thumbnail_300k_url: https://c5.staticflickr.com/1/104/260450856_67c8f022cc_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Filippo Diotalevi
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 2
+    - image_id: de8db4e59aa87ae7
+      original_url: https://farm8.staticflickr.com/3837/14716813317_f92e805f1a_o.jpg
+      thumbnail_300k_url: https://c3.staticflickr.com/4/3837/14716813317_b484d3f1b5_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Nicolas Henderson
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 5
+    - image_id: c36edfa89dc8accd
+      original_url: https://c6.staticflickr.com/9/8046/8399171098_7f5b14a931_o.jpg
+      thumbnail_300k_url: https://c6.staticflickr.com/9/8046/8399171098_878dbb4e67_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Thomas190
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 3
+    - image_id: d0c51cceae14b069
+      original_url: https://c2.staticflickr.com/3/2725/4111830604_04075d90fe_o.jpg
+      thumbnail_300k_url: https://c4.staticflickr.com/3/2725/4111830604_5a74d4947e_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: "Fr\xE9d\xE9ric BISSON"
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 7
+    - image_id: 02717d30304f4849
+      original_url: https://c2.staticflickr.com/3/2324/2467246951_60a97fdb38_o.jpg
+      thumbnail_300k_url: https://c6.staticflickr.com/3/2324/2467246951_de5a47d4ce_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Terry Whalebone
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 7
+    - image_id: e6aefacfb3386784
+      original_url: https://farm5.staticflickr.com/8867/17540361263_40c4562864_o.jpg
+      thumbnail_300k_url: https://c7.staticflickr.com/9/8867/17540361263_7546d040ee_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Carnaval.com Studios
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 17
+    - image_id: 9e98e64ded3c0518
+      original_url: https://c1.staticflickr.com/4/3008/2770446106_f112c161a4_o.jpg
+      thumbnail_300k_url: https://c6.staticflickr.com/4/3008/2770446106_3accc7349e_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: "fouad JM \u0641\u0648\u0627\u062F"
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 5
+    - image_id: 86cf240adb1303b2
+      original_url: https://farm3.staticflickr.com/5213/5495606519_02f13c55ef_o.jpg
+      thumbnail_300k_url: https://c4.staticflickr.com/6/5213/5495606519_fbfa4b4226_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Tyler Allen , Salford School
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 6
+    - image_id: c500dd7e90136de2
+      original_url: https://farm3.staticflickr.com/3887/14836639479_99f027feca_o.jpg
+      thumbnail_300k_url: https://c8.staticflickr.com/4/3887/14836639479_22121b4526_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: USFWS Mountain-Prairie
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 3
+    - image_id: c1c05b097eebe3a4
+      original_url: https://farm5.staticflickr.com/3825/9617808154_efed99e849_o.jpg
+      thumbnail_300k_url: https://c5.staticflickr.com/4/3825/9617808154_0bb8578027_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Thomas190
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 2
+    - image_id: 295c5ba37ac90882
+      original_url: https://farm3.staticflickr.com/8395/8895029594_d57f92ef04_o.jpg
+      thumbnail_300k_url: https://c5.staticflickr.com/9/8395/8895029594_79214c6159_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Thomas190
+      positive_core_classes:
+      - Person
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 4
+    - image_id: 5a744fff7ae49c3d
+      original_url: https://c6.staticflickr.com/9/8763/17305658721_3f58685017_o.jpg
+      thumbnail_300k_url: https://c1.staticflickr.com/9/8763/17305658721_894b8e0a13_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: ThoseGuys119
+      positive_core_classes:
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 2
+    - image_id: 309d8afcf4ab8792
+      original_url: https://farm3.staticflickr.com/8086/8563691150_9463dbc621_o.jpg
+      thumbnail_300k_url: https://c4.staticflickr.com/9/8086/8563691150_5114d7b956_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Aljawharah .
+      positive_core_classes:
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 2
+    - image_id: 4a23eee283f294b6
+      original_url: https://farm7.staticflickr.com/3915/19459434072_34f08d4c89_o.jpg
+      thumbnail_300k_url: https://c3.staticflickr.com/4/3915/19459434072_7a73600c88_z.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+      author: Aubrey Morandarte
+      positive_core_classes:
+      - Person
+      - Car
+      - Bus
+      unknown_core_classes:
+      - Motorcycle
+      box_count: 9
+  test:
+    status: deferred_to_kaggle_execution
+    max_images: 500
+    verified_streamed_total_images: 125436

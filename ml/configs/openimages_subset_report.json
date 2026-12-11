@@ -1,0 +1,311 @@
+{
+  "schema_version": "0.1.0",
+  "dataset": "Open Images V7",
+  "annotation_license": "CC BY 4.0",
+  "resource_caps": {
+    "train_max_images": 3000,
+    "validation_max_images": 500,
+    "test_max_images": 500,
+    "download_target": "kaggle_working_or_input_only"
+  },
+  "target_classes": {
+    "core": [
+      "Person",
+      "Car",
+      "Bus",
+      "Motorcycle"
+    ],
+    "exploratory_deferred": [
+      "Backpack",
+      "Handbag"
+    ],
+    "deferral_reason": "Validation bbox coverage for Backpack (24 images / 32 boxes) and Handbag (61 images / 92 boxes) and test bbox coverage (74 and 198 images) are far lower than Person (11,226 val / >21k test) and Car (5,234 val / >15k test)."
+  },
+  "validation_full_audit": {
+    "split": "validation",
+    "total_images_in_imagelabels": 41620,
+    "candidate_images_before_license": 15571,
+    "eligible_images_after_license": 15571,
+    "selected_images_count": 15571,
+    "max_images_cap": null,
+    "verified_all_core_count": 3,
+    "verified_all_target_count": 0,
+    "parent_child_boxes_collapsed": 2074,
+    "depiction_only_excluded": 0,
+    "excluded_license_reasons": {},
+    "license_counts": {
+      "https://creativecommons.org/licenses/by/2.0/": 15571
+    },
+    "raw_box_counts": {
+      "Person": 34730,
+      "Car": 10156,
+      "Motorcycle": 232,
+      "Bus": 103,
+      "Handbag": 92,
+      "Backpack": 32
+    },
+    "flag_counts": {
+      "IsDepiction": 2811,
+      "IsTruncated": 14175,
+      "IsOccluded": 21596,
+      "IsGroupOf": 3805,
+      "IsInside": 214
+    },
+    "completeness_matrix": {
+      "Person": {
+        "verified_positive_boxed": 11226,
+        "unknown_unlabelled": 4068,
+        "verified_negative": 252,
+        "verified_positive_unboxed": 25
+      },
+      "Car": {
+        "unknown_unlabelled": 9689,
+        "verified_positive_boxed": 5234,
+        "verified_negative": 642,
+        "verified_positive_unboxed": 6
+      },
+      "Bus": {
+        "unknown_unlabelled": 15443,
+        "verified_positive_boxed": 82,
+        "verified_negative": 42,
+        "verified_positive_unboxed": 4
+      },
+      "Motorcycle": {
+        "unknown_unlabelled": 15358,
+        "verified_positive_boxed": 151,
+        "verified_negative": 60,
+        "verified_positive_unboxed": 2
+      },
+      "Backpack": {
+        "unknown_unlabelled": 15557,
+        "verified_positive_boxed": 5,
+        "verified_positive_unboxed": 4,
+        "verified_negative": 5
+      },
+      "Handbag": {
+        "unknown_unlabelled": 15546,
+        "verified_positive_boxed": 12,
+        "verified_negative": 10,
+        "verified_positive_unboxed": 3
+      }
+    },
+    "selected_box_counts": {
+      "Person": 32657,
+      "Car": 10155,
+      "Motorcycle": 232,
+      "Bus": 103,
+      "Handbag": 14,
+      "Backpack": 6
+    },
+    "selected_image_counts_per_class": {
+      "Person": 11226,
+      "Car": 5234,
+      "Motorcycle": 151,
+      "Bus": 82,
+      "Handbag": 12,
+      "Backpack": 5
+    }
+  },
+  "validation_capped_500_subset": {
+    "split": "validation",
+    "total_images_in_imagelabels": 41620,
+    "candidate_images_before_license": 15571,
+    "eligible_images_after_license": 15571,
+    "selected_images_count": 500,
+    "max_images_cap": 500,
+    "verified_all_core_count": 3,
+    "verified_all_target_count": 0,
+    "parent_child_boxes_collapsed": 2074,
+    "depiction_only_excluded": 0,
+    "excluded_license_reasons": {},
+    "license_counts": {
+      "https://creativecommons.org/licenses/by/2.0/": 15571
+    },
+    "raw_box_counts": {
+      "Person": 34730,
+      "Car": 10156,
+      "Motorcycle": 232,
+      "Bus": 103,
+      "Handbag": 92,
+      "Backpack": 32
+    },
+    "flag_counts": {
+      "IsDepiction": 2811,
+      "IsTruncated": 14175,
+      "IsOccluded": 21596,
+      "IsGroupOf": 3805,
+      "IsInside": 214
+    },
+    "completeness_matrix": {
+      "Person": {
+        "verified_positive_boxed": 11226,
+        "unknown_unlabelled": 4068,
+        "verified_negative": 252,
+        "verified_positive_unboxed": 25
+      },
+      "Car": {
+        "unknown_unlabelled": 9689,
+        "verified_positive_boxed": 5234,
+        "verified_negative": 642,
+        "verified_positive_unboxed": 6
+      },
+      "Bus": {
+        "unknown_unlabelled": 15443,
+        "verified_positive_boxed": 82,
+        "verified_negative": 42,
+        "verified_positive_unboxed": 4
+      },
+      "Motorcycle": {
+        "unknown_unlabelled": 15358,
+        "verified_positive_boxed": 151,
+        "verified_negative": 60,
+        "verified_positive_unboxed": 2
+      },
+      "Backpack": {
+        "unknown_unlabelled": 15557,
+        "verified_positive_boxed": 5,
+        "verified_positive_unboxed": 4,
+        "verified_negative": 5
+      },
+      "Handbag": {
+        "unknown_unlabelled": 15546,
+        "verified_positive_boxed": 12,
+        "verified_negative": 10,
+        "verified_positive_unboxed": 3
+      }
+    },
+    "selected_box_counts": {
+      "Car": 570,
+      "Motorcycle": 202,
+      "Bus": 103,
+      "Person": 1296
+    },
+    "selected_image_counts_per_class": {
+      "Car": 264,
+      "Motorcycle": 127,
+      "Bus": 82,
+      "Person": 368
+    }
+  },
+  "validation_with_exploratory_flags": {
+    "raw_box_counts": {
+      "Person": 34730,
+      "Car": 10156,
+      "Motorcycle": 232,
+      "Bus": 103,
+      "Handbag": 92,
+      "Backpack": 32
+    },
+    "completeness_matrix": {
+      "Person": {
+        "verified_positive_boxed": 11226,
+        "unknown_unlabelled": 4102,
+        "verified_negative": 285,
+        "verified_positive_unboxed": 26
+      },
+      "Car": {
+        "unknown_unlabelled": 9757,
+        "verified_positive_boxed": 5234,
+        "verified_negative": 642,
+        "verified_positive_unboxed": 6
+      },
+      "Bus": {
+        "unknown_unlabelled": 15511,
+        "verified_positive_boxed": 82,
+        "verified_negative": 42,
+        "verified_positive_unboxed": 4
+      },
+      "Motorcycle": {
+        "unknown_unlabelled": 15426,
+        "verified_positive_boxed": 151,
+        "verified_negative": 60,
+        "verified_positive_unboxed": 2
+      },
+      "Backpack": {
+        "unknown_unlabelled": 15604,
+        "verified_positive_boxed": 24,
+        "verified_positive_unboxed": 4,
+        "verified_negative": 7
+      },
+      "Handbag": {
+        "unknown_unlabelled": 15554,
+        "verified_positive_boxed": 61,
+        "verified_negative": 20,
+        "verified_positive_unboxed": 4
+      }
+    }
+  },
+  "test_streamed_official_counts": {
+    "total_images_metadata": 125436,
+    "license_cc_by_2_0_count": 125436,
+    "missing_author_count": 0,
+    "bbox_images_and_boxes": {
+      "Person_direct": {
+        "bbox_imgs": 21688,
+        "boxes": 53385,
+        "is_group_of": 6858
+      },
+      "Man": {
+        "bbox_imgs": 11350,
+        "boxes": 26231,
+        "is_group_of": 1370
+      },
+      "Woman": {
+        "bbox_imgs": 8259,
+        "boxes": 14551,
+        "is_group_of": 719
+      },
+      "Boy": {
+        "bbox_imgs": 1874,
+        "boxes": 3493,
+        "is_group_of": 110
+      },
+      "Girl": {
+        "bbox_imgs": 6515,
+        "boxes": 11040,
+        "is_group_of": 496
+      },
+      "Car_direct": {
+        "bbox_imgs": 15288,
+        "boxes": 30153,
+        "is_group_of": 1932
+      },
+      "Van": {
+        "bbox_imgs": 526,
+        "boxes": 636,
+        "is_group_of": 6
+      },
+      "Limousine": {
+        "bbox_imgs": 68,
+        "boxes": 76,
+        "is_group_of": 2
+      },
+      "Bus": {
+        "bbox_imgs": 273,
+        "boxes": 386,
+        "is_group_of": 11
+      },
+      "Motorcycle": {
+        "bbox_imgs": 442,
+        "boxes": 683,
+        "is_group_of": 9
+      },
+      "Backpack": {
+        "bbox_imgs": 74,
+        "boxes": 94,
+        "is_group_of": 4
+      },
+      "Handbag": {
+        "bbox_imgs": 198,
+        "boxes": 217,
+        "is_group_of": 0
+      }
+    }
+  },
+  "estimated_pilot_storage": {
+    "val_500_images_est_mb": "150-350 MB (compressed JPEGs / Thumb300K fallback ~50 MB)",
+    "test_500_images_est_mb": "150-350 MB",
+    "train_3000_images_est_mb": "900-2100 MB (Thumb300KURL ~300 MB; OriginalURL ~1.5-2.1 GB)",
+    "metadata_csv_footprint_val_plus_test_mb": "~285 MB (Kaggle disk, not committed)"
+  }
+}

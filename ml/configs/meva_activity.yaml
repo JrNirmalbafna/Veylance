@@ -1,0 +1,64 @@
+# Veylance Vision v0.1 — Track B: MEVA Activity-Centric Intelligence Configuration
+
+track: track_b_activity_intelligence
+mlflow_experiment_name: veylance-activity-intelligence-v0.1
+
+dataset:
+  name: MEVA (Multiview Extended Video with Activities)
+  license: CC BY 4.0
+  official_repo: https://gitlab.kitware.com/meva/meva-data-repo
+  training_tier_path: annotation/DIVA-phase-2/MEVA/kitware-meva-training
+  training_clip_count: 1443
+  evaluation_tier_path: annotation/DIVA-phase-2/MEVA/kitware
+  evaluation_clip_count: 769
+  annotation_format: KPF (.geom.yml, .types.yml, .activities.yml)
+  pilot_manifest: ml/configs/pilot_manifest.yaml
+  split_policy: Strict session-disjoint & tier-disjoint splitting; never mix train/eval sessions.
+
+selected_activity_classes:
+  - person_enters_scene_through_structure
+  - person_exits_scene_through_structure
+  - vehicle_starts
+  - vehicle_stops
+  - vehicle_turns_left
+  - vehicle_turns_right
+
+deferred_rare_classes_examples:
+  - person_abandons_package   # 1 train, 0 eval
+  - person_steals_object      # 3 train, 2 eval
+  - person_closes_facility_door  # 41 train, 19 eval
+  - person_interacts_with_laptop # 26 train, 21 eval
+
+kinematic_baseline:
+  entry_window_frames: 75
+  stationary_speed_threshold_px_per_sec: 12.0
+  min_stationary_frames: 15
+  moving_speed_px_per_sec: 20.0
+  min_turn_deg: 35.0
+  temporal_iou_threshold: 0.2
+
+temporal_model_candidate:
+  architecture: TemporalTrackGRU (2-layer BiGRU + LayerNorm linear head)
+  input_features:
+    - norm_cx
+    - norm_cy
+    - norm_vx
+    - norm_vy
+    - speed_norm
+    - heading_sin
+    - heading_cos
+    - box_width_norm
+    - box_height_norm
+    - is_stationary
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.2
+  ready_to_train: false  # Wait until full session-disjoint clip archive is prepared on Kaggle
+
+evaluation_metrics:
+  - event_precision
+  - event_recall
+  - event_f1
+  - temporal_map
+  - mean_temporal_iou
+  - false_alarms_per_hour

@@ -1,0 +1,19 @@
+# Veylance Model Export & Quantization Configuration Template
+
+export:
+  source_checkpoint: "TBD"
+  targets:
+    - name: "onnx_web_edge"
+      format: "onnx"
+      opset: 17
+      dynamic_axes: false
+      quantization: "int8_or_fp16_tbd"
+      output_path: "ml/artifacts/yolov8n.onnx"
+      consumer: "frontend ONNXInferenceProvider (WebGPU / WASM)"
+    - name: "fastapi_gpu_server"
+      format: "onnx"
+      opset: 17
+      dynamic_axes: true
+      quantization: "fp16"
+      output_path: "ml/artifacts/server_detector.onnx"
+      consumer: "backend RemoteInferenceService"

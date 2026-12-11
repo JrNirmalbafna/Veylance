@@ -1,0 +1,41 @@
+# Veylance Vision v0.1 Dataset Configuration
+# Revised after real MEVA completeness audit (docs/annotation_completeness_audit.md).
+
+dataset:
+  name: "veylance_vision_v0_1_meva_ground"
+  status: "pilot_validated_pending_cvat_eval"
+  annotation_completeness: "activity_associated_non_exhaustive"
+  license_policy:
+    require_commercial_or_academic_verification: true
+    disallow_unlicensed_scraping: true
+
+sources:
+  - id: "meva_ground_public_subset"
+    modality: "vision"
+    license: "CC BY 4.0"
+    uri: "https://mevadata.org"
+    annotation_format: "kpf_to_coco_or_yolo"
+    notes: "Activity-associated actor KPF tracks. Deduplicate split-track boxes while preserving merged_track_ids."
+
+taxonomy:
+  # Active classes for Veylance v0.1 detector pipeline
+  detector_v0_1_classes:
+    - person
+    - vehicle
+  # Excluded from v0.1 detector training due to insufficient representation (140 boxes, 0 in val/test)
+  excluded_insufficient_classes:
+    - bag
+  # Fine-grained targets deferred until dense multi-source / Open Images v0.2 expansion
+  deferred_fine_grained_classes:
+    - car
+    - bus
+    - motorcycle
+    - backpack
+    - handbag
+
+splits:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  group_by_camera_and_session: true
+  prevent_cross_split_camera_leakage: true

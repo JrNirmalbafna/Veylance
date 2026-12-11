@@ -1,0 +1,82 @@
+# Veylance Vision v0.1 Training Configuration
+# Revised after real MEVA completeness audit (docs/annotation_completeness_audit.md).
+# Do not execute fine-tuning until CVAT exhaustive eval set and dense training strategy are finalized.
+
+experiment:
+  mlflow_experiment_name: "veylance-vision-v0.1"
+  tracking_uri: "http://localhost:5000"
+  mlflow_enabled: true
+  seed: 42
+
+model:
+  task: "object_detection"
+  architecture: "D-FINE-N"
+  pretrained_checkpoint: "ustc-community/dfine-nano-coco"
+  code_license: "Apache-2.0"
+  weights_license: "Apache-2.0"
+  license_verified: true
+  input_resolution: [640, 640]
+  nms_free: true
+  target_classes_v0_1: ["Person", "Vehicle"]
+  excluded_classes_v0_1: ["Bag"]
+  comparator_baseline:
+    architecture: "YOLO26n"
+    pretrained_checkpoint: "yolo26n.pt"
+    license: "AGPL-3.0"
+    purpose: "Open-source small-object (STAL) & CPU latency benchmark only"
+
+training:
+  ready_to_train: false
+  epochs: 50
+  micro_batch_size: 4
+  gradient_accumulation_steps: 4 # Effective batch size = 16 for 4 GB VRAM budget
+  optimizer: "AdamW"
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  max_grad_norm: 1.0
+  dataloader_workers: 0
+  mixed_precision_fp16: true
+  early_stopping_patience: 10
+  early_stopping_min_delta: 0.0001
+  output_dir: "ml/artifacts/dfine_n_person_vehicle"
+  deduplicate_boxes: true
+  preserve_merged_track_ids: true
+  preprocessing:
+    resize_mode: "letterbox"
+    pad_value: 114
+  augmentations:
+    horizontal_flip_prob: 0.5
+    vertical_flip_prob: 0.0
+
+dataset:
+  format: "coco"
+  annotations_exhaustive: true
+  train_annotations: "ml/data/processed/sama_coco/train_annotations.json"
+  train_images: "ml/data/processed/sama_coco/images"
+  val_annotations: "ml/data/processed/sama_coco/val_annotations.json"
+  val_images: "ml/data/processed/sama_coco/images"
+  allowed_image_license_ids: [4, 5, 7, 8]
+  exclude_images_with_crowd: true
+  category_groups:
+    Person: [Person]
+    Vehicle: [Car, Bus, Motorcycle]
+
+evaluation:
+  formal_map_requires_exhaustive_labels: true
+  exhaustive_eval_manifest: "ml/configs/cvat_eval_manifest.yaml"
+  require_exhaustive_eval_before_training: true
+  exhaustive_eval_annotations: null
+  exhaustive_eval_images: null
+  expected_eval_images: 400
+  category_groups:
+    Person: [Person]
+    Vehicle: [Vehicle]
+  target_metrics:
+    - "mAP@50"
+    - "mAP@50-95"
+    - "per_class_AP50"
+    - "small_object_recall"
+    - "false_positives_per_minute"
+    - "peak_vram_gb"
+    - "p95_latency_ms"
+  note: "Do not compute mAP against incomplete MEVA ActEV annotations. Metrics populate strictly from actual evaluation runs."
